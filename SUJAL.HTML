@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>🪔 Happy Diwali from SUJAL</title>
+
+  <style>
+    /* 🌌 General Styling */
+    body {
+      margin: 0;
+      overflow: hidden;
+      font-family: "Poppins", "Segoe UI", cursive;
+      text-align: center;
+      background: radial-gradient(circle at center, #0d0d0d 40%, #000 100%);
+      color: white;
+    }
+
+    /* ✨ Message Box */
+    .message-box {
+      position: absolute;
+      top: 18%;
+      width: 100%;
+      background: linear-gradient(90deg, gold, orange, crimson, magenta, gold);
+      -webkit-background-clip: text;
+      color: transparent;
+      font-size: 3rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      background-size: 300%;
+      animation: textGlow 6s linear infinite, floatText 4s ease-in-out infinite alternate;
+      text-shadow: 0 0 20px rgba(255, 165, 0, 0.7);
+      z-index: 5;
+    }
+
+    @keyframes textGlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes floatText {
+      from { transform: translateY(0px); }
+      to { transform: translateY(-10px); }
+    }
+
+    .sub-message {
+      font-size: 1.3rem;
+      margin-top: 1rem;
+      color: #fffbe7;
+      text-shadow: 0 0 10px #ffb347, 0 0 20px #ffcc33;
+      animation: fadeIn 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0.7; }
+      to { opacity: 1; }
+    }
+
+    /* 🎆 Fireworks Canvas */
+    canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: -3;
+    }
+
+    /* 💫 Floating spark particles */
+    .spark {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: radial-gradient(circle, yellow, transparent);
+      border-radius: 50%;
+      animation: floatSpark linear infinite;
+      opacity: 0.8;
+      z-index: -1;
+    }
+
+    @keyframes floatSpark {
+      0% {
+        transform: translateY(100vh) scale(0.5);
+        opacity: 0.2;
+      }
+      100% {
+        transform: translateY(-10vh) scale(1.2);
+        opacity: 1;
+      }
+    }
+
+    /* 🏮 Diwali Kandils (lanterns) */
+    .kandil {
+      position: absolute;
+      width: 120px;
+      filter: drop-shadow(0 0 15px gold);
+      animation: swing 4s ease-in-out infinite alternate;
+      z-index: -2;
+    }
+
+    @keyframes swing {
+      from { transform: rotate(-5deg) translateY(0); }
+      to { transform: rotate(5deg) translateY(10px); }
+    }
+
+    .kandil:nth-child(1) { left:-500px; top: 5%; animation-delay: 0s; }
+    .kandil:nth-child(2) { left: 40%; top: 3%; animation-delay: 1s; }
+    .kandil:nth-child(3) { left: 80%; top: 6%; animation-delay: 2s; }
+
+    /* 🪔 Rotating glowing diyas */
+    .diya {
+    
+      margin:auto;
+      bottom: 10px;
+      width: 300px;
+      margin-top:300px;
+      filter: drop-shadow(0 0 20px gold);
+      animation: rotate 6s linear infinite;
+    }
+
+    .diya:nth-child(1) { left: 15%; animation-delay: 0s; }
+    .diya:nth-child(2) { left: 45%; animation-delay: 1.5s; }
+    .diya:nth-child(3) { left: 75%; animation-delay: 3s; }
+.diya:nth-child(4) { left: 15%; animation-delay: 0s; }
+    .diya:nth-child(5) { left: 45%; animation-delay: 1.5s; }
+    .diya:nth-child(6) { left: 75%; animation-delay: 3s; }
+    @keyframes rotate {
+      0% { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(5deg) scale(1.1); }
+      100% { transform: rotate(0deg) scale(1); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ✨ Main Message -->
+  <div class="message-box">
+    🪔 Happy Diwali from <span style="color: #ffbf00;">SUJAL</span>! 🪔
+    <div class="sub-message">
+      May your life be as colorful and sparkling as the lights of Diwali!
+    </div>
+  </div>
+
+  <!-- 🏮 Kandils (Lanterns) -->
+  <img src="https://png.pngtree.com/png-clipart/20220915/original/pngtree-diwali-akash-kandil-clipart-png-image_8618864.png" class="kandil">
+  <img src="https://png.pngtree.com/png-clipart/20220915/original/pngtree-diwali-akash-kandil-clipart-png-image_8618864.png" class="kandil">
+  <img src="https://png.pngtree.com/png-clipart/20220915/original/pngtree-diwali-akash-kandil-clipart-png-image_8618864.png" class="kandil">
+   <img src="https://png.pngtree.com/png-clipart/20220915/original/pngtree-diwali-akash-kandil-clipart-png-image_8618864.png" class="kandil">
+  <img src="https://png.pngtree.com/png-clipart/20220915/original/pngtree-diwali-akash-kandil-clipart-png-image_8618864.png" class="kandil">
+  <img src="https://png.pngtree.com/png-clipart/20220915/original/pngtree-diwali-akash-kandil-clipart-png-image_8618864.png" class="kandil">
+
+  <!-- Floating Sparks -->
+  <div id="sparks"></div>
+
+  <!-- Fireworks Canvas -->
+  <canvas id="fireworksCanvas"></canvas>
+
+  <!-- Diyas -->
+  <img src="https://png.pngtree.com/png-clipart/20240812/original/pngtree-happy-diwali-diya-png-image_15753396.png" alt="diya" class="diya">
+ 
+
+  <script>
+    /* 💫 Floating Sparks */
+    const sparkContainer = document.getElementById("sparks");
+    for (let i = 0; i < 40; i++) {
+      const spark = document.createElement("div");
+      spark.classList.add("spark");
+      spark.style.left = Math.random() * 100 + "vw";
+      spark.style.animationDuration = 5 + Math.random() * 10 + "s";
+      spark.style.animationDelay = Math.random() * 5 + "s";
+      sparkContainer.appendChild(spark);
+    }
+
+    /* 🎇 Fireworks */
+    const canvas = document.getElementById("fireworksCanvas");
+    const ctx = canvas.getContext("2d");
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resizeCanvas();
+    window.addEventListener("resize", resizeCanvas);
+
+    let fireworks = [];
+    let particles = [];
+
+    class Firework {
+      constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = canvas.height;
+        this.targetY = Math.random() * (canvas.height / 2);
+        this.speed = 10 + Math.random() * 4;
+        this.color = `hsl(${Math.random() * 360}, 100%, 60%)`;
+        this.trail = [];
+      }
+
+      update() {
+        this.trail.push({ x: this.x, y: this.y });
+        if (this.trail.length > 10) this.trail.shift();
+
+        this.y -= this.speed;
+        if (this.y <= this.targetY) {
+          this.explode();
+          return false;
+        }
+        this.draw();
+        return true;
+      }
+
+      draw() {
+        ctx.beginPath();
+        for (let i = 0; i < this.trail.length - 1; i++) {
+          const point = this.trail[i];
+          const next = this.trail[i + 1];
+          ctx.strokeStyle = this.color;
+          ctx.lineWidth = 2;
+          ctx.moveTo(point.x, point.y);
+          ctx.lineTo(next.x, next.y);
+        }
+        ctx.stroke();
+      }
+
+      explode() {
+        for (let i = 0; i < 50; i++) {
+          particles.push(new Particle(this.x, this.y, this.color));
+        }
+      }
+    }
+
+    class Particle {
+      constructor(x, y, color) {
+        this.x = x;
+        this.y = y;
+        this.dx = (Math.random() - 0.5) * 8;
+        this.dy = (Math.random() - 0.5) * 8;
+        this.alpha = 1;
+        this.color = color;
+      }
+
+      update() {
+        this.x += this.dx;
+        this.y += this.dy;
+        this.dy += 0.05; // gravity
+        this.alpha -= 0.02;
+        return this.alpha > 0;
+      }
+
+      draw() {
+        ctx.globalAlpha = this.alpha;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, 3, 0, 2 * Math.PI);
+        ctx.fillStyle = this.color;
+        ctx.fill();
+        ctx.globalAlpha = 1;
+      }
+    }
+
+    function animate() {
+      ctx.fillStyle = "rgba(0, 0, 0, 0.25)";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      if (Math.random() < 0.05) fireworks.push(new Firework());
+
+      fireworks = fireworks.filter(f => f.update());
+      particles = particles.filter(p => {
+        p.update();
+        p.draw();
+        return p.alpha > 0;
+      });
+
+      requestAnimationFrame(animate);
+    }
+
+    animate();
+  </script>
+
+</body>
+</html>
